@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Cities</h2>
+
+<!-- Search form -->
+<form method="GET" style="margin-bottom: 20px;">
+  <input type="text" name="search" placeholder="Search cities..." value="{{ search_query or '' }}" style="padding: 10px; width: 300px; border: 1px solid #ddd; border-radius: 4px;">
+  <button type="submit" style="padding: 10px 20px; background-color: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer;">Search</button>
+  {% if search_query %}
+    <a href="{{ url_for('cities_view') }}" style="margin-left: 10px; padding: 10px 20px; background-color: #f0f0f0; color: #333; text-decoration: none; border-radius: 4px;">Clear</a>
+  {% endif %}
+</form>
+
+{% if search_query or selected_city %}
+  <!-- Check if it's a single letter search (alphabet filter) -->
+  {% if search_query and search_query|length == 1 and search_query|lower in 'abcdefghijklmnopqrstuvwxyz' %}
+    <!-- Display cities filtered by starting letter -->
+    <h3 style="color: #667eea; margin-bottom: 20px;">Cities starting with '{{ search_query }}'</h3>
+    {% if cities %}
+      {% for i in range(0, cities|length, 5) %}
+        <div style="display: flex; flex-wrap: wrap; gap: 25px; margin-bottom: 25px; justify-content: center;">
+          {% for c in cities[i:i+5] %}
+            <a href="?city={{ c[1] }}" style="text-decoration: none;">
+              <div style="padding: 12px 25px; background-color: #667eea; color: white; border-radius: 30px; text-align: center; min-width: 160px; font-size: 17px; display: block; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+                <!-- City name only -->
+                <div>{{ c[1] }}</div>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="text-align: center; color: #666; font-size: 18px; margin-top: 30px;">No cities found starting with '{{ search_query }}'.</p>
+    {% endif %}
+  {% elif selected_city %}
+    <!-- Display only the selected city -->
+    <div style="display: flex; justify-content: center;">
+      {% for c in cities %}
+        <div style="padding: 12px 25px; background-color: #667eea; color: white; border-radius: 30px; text-align: center; min-width: 160px; font-size: 17px; display: block; margin-bottom: 20px;">
+          <!-- City name -->
+          <div style="margin-bottom: 8px;">{{ c[1] }}</div>
+          
+          <!-- Google Maps link -->
+          <a href="https://www.google.com/maps/search/{{ c[1] }}" target="_blank" 
+             style="color: white; text-decoration: underline; font-size: 14px;">
+            View on Google Maps
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+    
+    <!-- City Overview Section - Displayed below Google Maps view -->
+    {% if selected_city_details %}
+    <div style="max-width: 800px; margin: 30px auto; padding: 25px; background-color: #f8f9fa; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+      <h3 style="color: #667eea; margin-bottom: 20px; text-align: center; font-size: 24px;">{{ selected_city_details.name }} Overview</h3>
+      
+      <!-- City Introduction -->
+      {% if selected_city_details.description or selected_city_details.country or selected_city_details.region %}
+      <div style="margin-bottom: 20px;">
+        <h4 style="color: #4a5568; margin-bottom: 10px; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;">City Introduction</h4>
+        {% if selected_city_details.description %}
+          <p style="margin-bottom: 10px; line-height: 1.6;">{{ selected_city_details.description }}</p>
+        {% endif %}
+        {% if selected_city_details.country %}
+          <p style="margin-bottom: 5px;"><strong>Country:</strong> {{ selected_city_details.country }}</p>
+        {% endif %}
+        {% if selected_city_details.region %}
+          <p style="margin-bottom: 5px;"><strong>Region:</strong> {{ selected_city_details.region }}</p>
+        {% endif %}
+      </div>
+      {% endif %}
+      
+      <!-- Key Highlights -->
+      {% if selected_city_details.highlights or selected_city_details.population %}
+      <div style="margin-bottom: 20px;">
+        <h4 style="color: #4a5568; margin-bottom: 10px; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;">Key Highlights</h4>
+        {% if selected_city_details.highlights %}
+          <p style="margin-bottom: 10px; line-height: 1.6;">{{ selected_city_details.highlights }}</p>
+        {% endif %}
+        {% if selected_city_details.population %}
+          <p style="margin-bottom: 5px;"><strong>Population:</strong> {{ selected_city_details.population }}</p>
+        {% endif %}
+      </div>
+      {% endif %}
+      
+      <!-- Safety & Infrastructure Context -->
+      {% if selected_city_details.safety_info or selected_city_details.infrastructure %}
+      <div style="margin-bottom: 20px;">
+        <h4 style="color: #4a5568; margin-bottom: 10px; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;">Safety & Infrastructure Context</h4>
+        {% if selected_city_details.safety_info %}
+          <p style="margin-bottom: 10px; line-height: 1.6;">{{ selected_city_details.safety_info }}</p>
+        {% endif %}
+        {% if selected_city_details.infrastructure %}
+          <p style="margin-bottom: 10px; line-height: 1.6;">{{ selected_city_details.infrastructure }}</p>
+        {% endif %}
+      </div>
+      {% endif %}
+      
+      <!-- Project Integration -->
+      {% if selected_city_details.project_integration %}
+      <div style="margin-bottom: 20px;">
+        <h4 style="color: #4a5568; margin-bottom: 10px; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;">Project Integration</h4>
+        <p style="margin-bottom: 10px; line-height: 1.6;">{{ selected_city_details.project_integration }}</p>
+      </div>
+      {% endif %}
+      
+      <!-- Show structured message if no detailed information is available -->
+      {% if not selected_city_details.description and not selected_city_details.country and not selected_city_details.region and not selected_city_details.highlights and not selected_city_details.population and not selected_city_details.safety_info and not selected_city_details.infrastructure and not selected_city_details.project_integration %}
+      <div style="margin-bottom: 20px;">
+        <h4 style="color: #4a5568; margin-bottom: 10px; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;">City Introduction</h4>
+        <p style="margin-bottom: 10px; line-height: 1.6;">{{ selected_city_details.name }} is located in the region with regional importance as an administrative, cultural, or economic center.</p>
+      </div>
+      
+      <div style="margin-bottom: 20px;">
+        <h4 style="color: #4a5568; margin-bottom: 10px; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;">Key Highlights</h4>
+        <p style="margin-bottom: 10px; line-height: 1.6;">Notable features of {{ selected_city_details.name }} include its cultural heritage, economic activities, landmarks, and population characteristics that define its identity.</p>
+      </div>
+      
+      <div style="margin-bottom: 20px;">
+        <h4 style="color: #4a5568; margin-bottom: 10px; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;">Safety & Infrastructure Context</h4>
+        <p style="margin-bottom: 10px; line-height: 1.6;">{{ selected_city_details.name }} incorporates urban planning principles, smart city initiatives, transportation networks, and public safety systems relevant to the project's focus on safety and infrastructure.</p>
+      </div>
+      
+      <div style="margin-bottom: 20px;">
+        <h4 style="color: #4a5568; margin-bottom: 10px; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;">Project Integration</h4>
+        <p style="margin-bottom: 10px; line-height: 1.6;">{{ selected_city_details.name }} shares common urban challenges, tourism patterns, population density considerations, and smart infrastructure needs with other cities in the project, contributing to comparative insights across the platform.</p>
+      </div>
+      
+      <div style="text-align: center; padding: 10px; background-color: #fffbe6; border-radius: 5px; margin-top: 15px;">
+        <p style="color: #92400e; font-style: italic; margin: 0;">Detailed information for {{ selected_city_details.name }} coming soon. Explore the map and other features in the meantime.</p>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  {% else %}
+    <!-- Display search results -->
+    <p style="color: #667eea; font-size: 16px; margin-bottom: 20px;">Search results for: <strong>{{ search_query }}</strong> ({{ cities|length }} cities found)</p>
+    {% if cities %}
+      {% for i in range(0, cities|length, 5) %}
+        <div style="display: flex; flex-wrap: wrap; gap: 25px; margin-bottom: 25px; justify-content: center;">
+          {% for c in cities[i:i+5] %}
+            <div style="padding: 12px 25px; background-color: #667eea; color: white; border-radius: 30px; text-align: center; min-width: 160px; font-size: 17px; display: block; margin-bottom: 20px;">
+              <!-- City name -->
+              <div style="margin-bottom: 8px;">{{ c[1] }}</div>
+              
+              <!-- Google Maps link -->
+              <a href="https://www.google.com/maps/search/{{ c[1] }}" target="_blank" 
+                 style="color: white; text-decoration: underline; font-size: 14px;">
+                View on Google Maps
+              </a>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="text-align: center; color: #666; font-size: 18px; margin-top: 30px;">No cities found.</p>
+    {% endif %}
+  {% endif %}
+{% else %}
+  <!-- Display all world cities as clickable buttons -->
+  {% for i in range(0, world_cities|length, 5) %}
+    <div style="display: flex; flex-wrap: wrap; gap: 25px; margin-bottom: 25px; justify-content: center;">
+      {% for city in world_cities[i:i+5] %}
+        <a href="?city={{ city }}" style="text-decoration: none;">
+          <div style="padding: 12px 25px; background-color: #667eea; color: white; border-radius: 30px; text-align: center; min-width: 160px; font-size: 17px; display: block; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+            <!-- City name only -->
+            <div>{{ city }}</div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% endfor %}
+{% endif %}
+
+{% endblock %}

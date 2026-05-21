@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Places</h2>
+<form method="post">
+  <input name="name" placeholder="Place name" required><br>
+  <input name="link" placeholder="Map/location link"><br>
+  <input name="timing" placeholder="Timings"><br>
+  <input name="cost" placeholder="Cost"><br>
+  <input name="dos" placeholder="Do's"><br>
+  <input name="nodos" placeholder="No Do's"><br><br>
+  <button>Add Place</button>
+</form>
+<hr>
+{% for p in places %}
+  <div class="card"><h3>{{ p[1] }}</h3><p>Timing: {{ p[3] }} | Cost: {{ p[4] }}</p><a href="{{ p[2] }}" target="_blank">Location</a></div>
+{% endfor %}
+{% endblock %}

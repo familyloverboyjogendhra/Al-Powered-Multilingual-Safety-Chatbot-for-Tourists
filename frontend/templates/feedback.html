@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="feedback-container">
+  <h1>Feedback</h1>
+  <p class="subtitle">We'd love your feedback. Help us improve by sharing your thoughts.</p>
+
+  <!-- Feedback Form -->
+  <div class="form-container">
+    <form id="feedbackForm">
+      <div class="form-group">
+        <label for="name">Name (optional)</label>
+        <input type="text" id="name" name="name" placeholder="Your name">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email (optional)</label>
+        <input type="email" id="email" name="email" placeholder="your.email@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="rating">How satisfied are you? <span class="required">*</span></label>
+        <select id="rating" name="rating" required>
+          <option value="">Select a rating</option>
+          <option value="1">⭐ 1 - Very Dissatisfied</option>
+          <option value="2">⭐⭐ 2 - Dissatisfied</option>
+          <option value="3">⭐⭐⭐ 3 - Neutral</option>
+          <option value="4">⭐⭐⭐⭐ 4 - Satisfied</option>
+          <option value="5">⭐⭐⭐⭐⭐ 5 - Very Satisfied</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="like">What did you like most? (optional)</label>
+        <textarea id="like" name="like" placeholder="Tell us what you enjoyed..." rows="4"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="improve">What can we improve? <span class="required">*</span></label>
+        <textarea id="improve" name="improve" placeholder="Tell us how we can improve..." rows="4" required></textarea>
+      </div>
+
+      <div class="action-buttons">
+        <button type="submit" class="primary-btn">📤 Submit Feedback</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Success Message -->
+  <div id="successMessage" class="success-message" style="display: none;">
+    <span class="success-icon">✓</span>
+    <span>Thank you for your feedback!</span>
+  </div>
+</div>
+
+<style>
+.feedback-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.feedback-container h1 {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: #667eea;
+  font-size: 2.5rem;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.form-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #555;
+  font-size: 1rem;
+}
+
+.required {
+  color: #f44336;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.primary-btn, .secondary-btn {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+  min-width: 150px;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.secondary-btn {
+  background: #f5f5f5;
+  color: #666;
+  border: 1px solid #ddd;
+}
+
+.secondary-btn:hover {
+  background: #e0e0e0;
+}
+
+/* Success Message */
+.success-message {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #e8f5e9;
+  border-radius: 4px;
+  margin-top: 1rem;
+  border-left: 4px solid #4caf50;
+  color: #2e7d32;
+  font-size: 1.1rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.success-icon {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .feedback-container {
+    padding: 0 1rem;
+  }
+  
+  .form-container {
+    padding: 1.5rem;
+  }
+  
+  .feedback-container h1 {
+    font-size: 2rem;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+}
+</style>
+
+<script>
+document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  // Get form data
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const rating = document.getElementById('rating').value;
+  const like = document.getElementById('like').value;
+  const improve = document.getElementById('improve').value;
+  
+  // Validate required fields
+  if (!rating || !improve) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+  
+  // Prepare message
+  let message = '';
+  if (like) {
+    message += `What I liked: ${like}\n\n`;
+  }
+  message += `What can be improved: ${improve}`;
+  
+  // Send feedback to server
+  fetch('/api/feedback', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      name: name,
+      email: email,
+      rating: parseInt(rating),
+      message: message
+    })
+  })
+  .then(response => {
+    // Check if response is a redirect (login required)
+    if (response.status === 302 || response.redirected) {
+      throw new Error('Authentication required. Please log in to submit feedback.');
+    }
+    
+    // Check for HTTP errors
+    if (!response.ok) {
+      return response.text().then(text => {
+        // If it's HTML, it's likely an error page
+        if (text.trim().startsWith('<!doctype') || text.trim().startsWith('<html')) {
+          throw new Error('Server returned HTML instead of JSON. Please refresh the page or log in.');
+        }
+        throw new Error(`Server error ${response.status}: ${text.substring(0, 100)}`);
+      });
+    }
+    
+    return response.json();
+  })
+  .then(data => {
+    if (data.success) {
+      // Show success message
+      document.getElementById('successMessage').style.display = 'flex';
+      
+      // Reset form
+      document.getElementById('feedbackForm').reset();
+      
+      // Hide success message after 3 seconds
+      setTimeout(() => {
+        document.getElementById('successMessage').style.display = 'none';
+      }, 3000);
+    } else {
+      // Show specific error message from server
+      const errorMsg = data.error || 'Error submitting feedback. Please try again.';
+      alert(errorMsg);
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    
+    // Show user-friendly error message
+    let userMessage = 'Error submitting feedback. ';
+    
+    if (error.message.includes('Authentication') || error.message.includes('log in')) {
+      userMessage += 'Please log in to submit feedback. You will be redirected to the login page.';
+      if (confirm(userMessage + '\n\nWould you like to go to the login page now?')) {
+        window.location.href = '/login';
+      }
+    } else if (error.message.includes('HTML instead of JSON')) {
+      userMessage += 'Session may have expired. Please refresh the page and try again.';
+      alert(userMessage);
+    } else {
+      userMessage += error.message;
+      alert(userMessage);
+    }
+  });
+});
+
+</script>
+{% endblock %}

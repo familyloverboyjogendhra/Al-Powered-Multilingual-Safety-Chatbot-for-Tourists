@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Cities</h2>
+<form method="post">
+  <input name="city" placeholder="City name" required>
+  <button>Add City</button>
+</form>
+<ul>
+{% for c in cities %}
+  <li>{{ c[1] }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

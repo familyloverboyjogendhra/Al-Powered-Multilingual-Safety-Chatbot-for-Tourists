@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="text-align: center; padding: 2rem 0;">
+  <h1>✈️ Welcome to Travel Guide</h1>
+  <p style="font-size: 1.2rem; color: #666; margin: 1rem 0;">
+    Your trusted companion for safe and memorable travel
+  </p>
+  
+  <!-- Alert messages for registration and login -->
+  {% if request.args.get('registered') == 'true' %}
+    <div class="success">✅ Registration successful! Please log in with your credentials.</div>
+  {% endif %}
+  
+  {% if request.args.get('login_required') == 'true' %}
+    <div class="error">⚠️ Please register an account and log in before accessing this page.</div>
+  {% endif %}
+  
+  <hr style="margin: 2rem 0; border: none; border-top: 2px solid #ddd;">
+  
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin: 2rem 0;">
+    
+    {% if not session.get('user') and not session.get('admin') %}
+      <div style="background: #f0f4ff; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #667eea;">
+        <h3>👤 New User?</h3>
+        <p>Create an account to explore travel destinations</p>
+        <a href="{{ url_for('register') }}" style="color: #667eea; text-decoration: none; font-weight: bold;">Register Here →</a>
+      </div>
+      
+      <div style="background: #e8f5e9; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #388e3c;">
+        <h3>🔑 Already Registered?</h3>
+        <p>Login to access your travel dashboard</p>
+        <a href="{{ url_for('login') }}" style="color: #388e3c; text-decoration: none; font-weight: bold;">Login Here →</a>
+      </div>
+    {% endif %}
+    
+    {% if session.get('user') %}
+      <div style="background: #e8f5e9; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #388e3c;">
+        <h3>🏙️ Explore Cities</h3>
+        <p>Discover amazing travel destinations</p>
+        <a href="{{ url_for('cities_view') }}" style="color: #388e3c; text-decoration: none; font-weight: bold;">View Cities →</a>
+      </div>
+      
+      <div style="background: #fff3e0; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #f57c00;">
+        <h3>🎯 Places to Visit</h3>
+        <p>Find must-see attractions and activities</p>
+        <a href="{{ url_for('places_view') }}" style="color: #f57c00; text-decoration: none; font-weight: bold;">Browse Places →</a>
+      </div>
+      
+
+      
+      <div style="background: #fce4ec; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #c2185b;">
+        <h3>🚨 Emergency Contacts</h3>
+        <p>Quick access to emergency services</p>
+        <a href="{{ url_for('emergency_view') }}" style="color: #c2185b; text-decoration: none; font-weight: bold;">View Contacts →</a>
+      </div>
+      
+      <div style="background: #e0f2f1; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #00796b;">
+        <h3>🌐 Universal Translator</h3>
+        <p>Translate text, images, audio, and video into your preferred language</p>
+        <a href="{{ url_for('translator') }}" style="color: #00796b; text-decoration: none; font-weight: bold;">Use Translator →</a>
+      </div>
+      
+      <div style="background: #f3e5f5; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #7b1fa2;">
+        <h3>💬 Guide - Your Travel Assistant</h3>
+        <p>Get help with travel safety questions and destination information</p>
+        <a href="{{ url_for('chat') }}" style="color: #7b1fa2; text-decoration: none; font-weight: bold;">Chat with Guide →</a>
+      </div>
+    {% endif %}
+    
+    {% if session.get('admin') %}
+      <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #1565c0;">
+        <h3>🔧 Admin Dashboard</h3>
+        <p>Manage all travel content and services</p>
+        <a href="{{ url_for('admin_dashboard') }}" style="color: #1565c0; text-decoration: none; font-weight: bold;">Go to Dashboard →</a>
+      </div>
+    {% endif %}
+  </div>
+  
+  <hr style="margin: 2rem 0; border: none; border-top: 2px solid #ddd;">
+  
+  <h3 style="color: #667eea; margin: 1.5rem 0;">Travel Guide Portal</h3>
+  <p style="color: #666;">
+    Explore destinations, book accommodations, and stay safe on your travels!
+  </p>
+</div>
+{% endblock %}

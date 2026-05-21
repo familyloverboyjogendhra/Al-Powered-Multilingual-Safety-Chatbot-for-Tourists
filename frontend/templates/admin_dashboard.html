@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<ul>
+  <li><a href="{{ url_for('manage_cities') }}">Manage Cities</a></li>
+  <li><a href="{{ url_for('manage_places') }}">Manage Places</a></li>
+  <li><a href="{{ url_for('manage_hotels') }}">Manage Hotels</a></li>
+  <li><a href="{{ url_for('manage_emergency') }}">Manage Emergency Contacts</a></li>
+  <li><a href="{{ url_for('view_feedbacks') }}">View Feedbacks</a></li>
+  <li><a href="{{ url_for('view_users') }}">User Management</a></li>
+</ul>
+{% endblock %}

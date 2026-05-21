@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Emergency Contacts</h2>
+<form method="post">
+  <input name="type" placeholder="Type (Ambulance/Police/Towing/Hospital)" required><br>
+  <input name="number" placeholder="Contact number" required><br><br>
+  <button>Add Contact</button>
+</form>
+<ul>{% for e in data %}<li>{{ e[1] }}: {{ e[2] }}</li>{% endfor %}</ul>
+{% endblock %}

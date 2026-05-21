@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Emergency Contacts</h2>
+
+<!-- Search form -->
+<form method="GET" style="margin-bottom: 20px;">
+  <input type="text" id="emergency-search-input" name="search" placeholder="Search for any city or country name (current or historical)..." value="{{ search_query or '' }}" style="padding: 10px; width: 300px; border: 1px solid #ddd; border-radius: 4px;">
+  <button type="submit" style="padding: 10px 20px; background-color: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer;">Search</button>
+  {% if search_query %}
+    <a href="{{ url_for('emergency_view') }}" style="margin-left: 10px; padding: 10px 20px; background-color: #f0f0f0; color: #333; text-decoration: none; border-radius: 4px;">Clear</a>
+  {% endif %}
+</form>
+
+<!-- Dynamic quick-access buttons for countries, cities, and places -->
+<div id="emergency-quick-access" style="margin-top: 16px; display:flex; gap:20px; flex-wrap:wrap;">
+  <div style="flex: 1 1 300px;">
+    <h4 style="margin-bottom:8px;">Countries</h4>
+    <div id="country-buttons" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+  </div>
+  <div style="flex: 1 1 300px;">
+    <h4 style="margin-bottom:8px;">Cities</h4>
+    <div id="city-buttons" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+  </div>
+
+</div>
+
+<!-- Place details container (filled by JS when a button is clicked) -->
+<div id="place-details" style="margin-top:20px;"></div>
+
+{% if search_query %}
+  {% if emergency_contacts %}
+    {% for contact in emergency_contacts %}
+      <div style="margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 8px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <h3 style="margin-top: 0; color: #333; border-bottom: 2px solid #667eea; padding-bottom: 10px;">{{ contact.country }}</h3>
+        
+        {% if contact.note %}
+          <div style="margin-bottom: 15px; padding: 10px; background-color: #fff8e1; border-left: 4px solid #ffc107; border-radius: 4px;">
+            <strong>Note:</strong> {{ contact.note }}
+          </div>
+        {% endif %}
+        
+        <div style="margin-top: 15px;">
+          <h4 style="color: #555; margin-bottom: 10px;">Emergency Services:</h4>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+            <div style="padding: 12px; background-color: #f8f9fa; border-left: 4px solid #667eea; border-radius: 4px;">
+              <strong style="display: block; color: #333;">Police</strong>
+              <span style="font-size: 18px; font-weight: bold; color: #667eea;">{{ contact.police }}</span>
+            </div>
+            <div style="padding: 12px; background-color: #f8f9fa; border-left: 4px solid #667eea; border-radius: 4px;">
+              <strong style="display: block; color: #333;">Ambulance</strong>
+              <span style="font-size: 18px; font-weight: bold; color: #667eea;">{{ contact.ambulance }}</span>
+            </div>
+            <div style="padding: 12px; background-color: #f8f9fa; border-left: 4px solid #667eea; border-radius: 4px;">
+              <strong style="display: block; color: #333;">Fire</strong>
+              <span style="font-size: 18px; font-weight: bold; color: #667eea;">{{ contact.fire }}</span>
+            </div>
+            <div style="padding: 12px; background-color: #f8f9fa; border-left: 4px solid #667eea; border-radius: 4px;">
+              <strong style="display: block; color: #333;">General Emergency</strong>
+              <span style="font-size: 18px; font-weight: bold; color: #667eea;">{{ contact.general }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div style="padding: 20px; background-color: #fff5f5; border: 1px solid #fed7d7; border-radius: 4px; color: #c53030;">
+      <h3>No emergency contacts found</h3>
+      <p>We couldn't find emergency contact information for "{{ search_query }}". Please check the spelling or try searching for a different country name.</p>
+    </div>
+  {% endif %}
+
+{% endif %}
+
+<!-- Include the emergency contacts JavaScript -->
+<script src="{{ url_for('static', filename='js/emergencyContacts.js') }}"></script>
+
+{% if search_query %}
+<script>
+// If the template rendered search results, also fetch and display the same place details via AJAX for consistency
+  document.addEventListener('DOMContentLoaded', function(){
+    try { fetchPlace('{{ search_query|escape }}'); } catch(e) { console.error(e); }
+  });
+</script>
+{% endif %}
+
+{% endblock %}

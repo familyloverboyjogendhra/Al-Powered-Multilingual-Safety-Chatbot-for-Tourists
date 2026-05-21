@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Search form -->
+<form method="GET" style="margin-bottom: 20px;">
+  <input type="text" name="search" placeholder="Search hotels..." value="{{ search_query or '' }}" style="padding: 10px; width: 300px; border: 1px solid #ddd; border-radius: 4px;">
+  <button type="submit" style="padding: 10px 20px; background-color: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer;">Search</button>
+  {% if search_query %}
+    <a href="{{ url_for('hotels_view') }}" style="margin-left: 10px; padding: 10px 20px; background-color: #f0f0f0; color: #333; text-decoration: none; border-radius: 4px;">Clear</a>
+  {% endif %}
+</form>
+
+{% if selected_hotel %}
+  <!-- Display only the selected hotel -->
+  <div style="display: flex; justify-content: center;">
+    <div style="padding: 12px 25px; background-color: #667eea; color: white; border-radius: 30px; text-align: center; min-width: 160px; width: 160px; font-size: 17px; display: block; margin-bottom: 20px;">
+      <!-- Hotel name -->
+      <div style="margin-bottom: 8px;">{{ selected_hotel_name }}</div>
+      
+      <!-- Google Maps link -->
+      <a href="https://www.google.com/maps/search/{{ selected_hotel_name }}+{{ selected_hotel_location }}" target="_blank" 
+         style="color: white; text-decoration: underline; font-size: 14px;">
+        View on Google Maps
+      </a>
+    </div>
+  </div>
+{% else %}
+  {% if near_place %}
+    <p style="color: #667eea; font-size: 16px; margin-bottom: 20px;">
+      Hotels near: <strong>{{ near_place }}</strong>
+    </p>
+    
+    <!-- Google Maps link for hotels near the place -->
+    <p style="margin-bottom: 20px;">
+      <a href="https://www.google.com/maps/search/hotels+near+{{ near_place }}" target="_blank" 
+         style="color: #667eea; text-decoration: underline;">
+        View Nearby Hotels on Google Maps
+      </a>
+    </p>
+  {% endif %}
+
+  {% if search_query %}
+    <p style="color: #667eea; font-size: 16px; margin-bottom: 20px;">Search results for: <strong>{{ search_query }}</strong> ({{ hotels|length }} hotels found)</p>
+  {% endif %}
+
+  {% if hotels %}
+    {% for i in range(0, hotels|length, 5) %}
+      <div style="display: flex; flex-wrap: wrap; gap: 25px; margin-bottom: 25px; justify-content: center;">
+        {% for h in hotels[i:i+5] %}
+          <!-- Each hotel as a clickable button -->
+          <a href="?hotel_id={{ h[0] }}" style="text-decoration: none;">
+            <div style="padding: 12px 25px; background-color: #667eea; color: white; border-radius: 30px; text-align: center; min-width: 160px; width: 160px; font-size: 17px; display: block; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+              <!-- Hotel name -->
+              <div style="margin-bottom: 8px;">{{ h[1] }}</div>
+              
+              <!-- Google Maps link -->
+              <a href="https://www.google.com/maps/search/{{ h[1] }}+{{ h[2] }}" target="_blank" 
+                 style="color: white; text-decoration: underline; font-size: 14px;">
+                View on Google Maps
+              </a>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endif %}
+{% endblock %}

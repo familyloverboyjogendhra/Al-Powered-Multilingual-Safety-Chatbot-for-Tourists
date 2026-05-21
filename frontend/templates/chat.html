@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="chat-container">
+  <div class="chat-header">
+    <h2>Safety Assistant</h2>
+  </div>
+  
+  <div id="chatbox" class="chat-messages">
+    <!-- Initial message from the assistant -->
+    <div class="message bot-message">
+      <div class="message-content">Hi! How can I help you?</div>
+    </div>
+  </div>
+  
+  <div class="chat-input-area">
+    <input 
+      id="msg" 
+      autocomplete="off" 
+      class="chat-input" 
+      placeholder="Ask about travel destinations, hotels, safety, or tourist attractions"
+      oninput="handleInputScroll(this)"
+    >
+    <button id="send" class="send-button">➤</button>
+  </div>
+  
+  <div style="text-align: center; margin-top: 10px; color: #666; font-size: 14px;">
+    <em>Ask about travel destinations, safety, hotels, and more!</em>
+  </div>
+</div>
+
+<style>
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+  max-width: 800px;
+  margin: 20px auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.chat-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px 20px;
+  text-align: center;
+}
+
+.chat-header h2 {
+  margin: 0;
+  font-size: 1.3em;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  position: relative;
+  line-height: 1.4;
+  word-wrap: break-word;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bot-message {
+  align-self: flex-start;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-bottom-left-radius: 5px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  color: #333;
+}
+
+.user-message {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-bottom-right-radius: 5px;
+}
+
+.message-content {
+  font-size: 15px;
+}
+
+.chat-input-area {
+  display: flex;
+  padding: 15px;
+  background: white;
+  border-top: 1px solid #eee;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 24px;
+  font-size: 15px;
+  outline: none;
+  resize: none;
+  max-height: 100px;
+  overflow-y: auto;
+  transition: border-color 0.3s;
+}
+
+.chat-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+.send-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  margin-left: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+.send-button:hover {
+  transform: scale(1.05);
+}
+
+/* Scroll indicator inside input */
+.chat-input.scroll-indicator {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%23999' d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .chat-container {
+    height: 90vh;
+    margin: 10px;
+    border-radius: 8px;
+  }
+  
+  .chat-header {
+    padding: 12px 15px;
+  }
+  
+  .chat-header h2 {
+    font-size: 1.1em;
+  }
+  
+  .chat-messages {
+    padding: 15px;
+  }
+  
+  .message {
+    max-width: 85%;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  
+  .chat-input-area {
+    padding: 12px;
+  }
+  
+  .chat-input {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  
+  .send-button {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}
+</style>
+
+<script>
+// Store the URL in a JavaScript variable to avoid Jinja2/JavaScript conflicts
+const chatApiUrl = "{{ url_for('chat.chat_api') }}";
+
+// Translation service URL
+const translationServiceUrl = "http://localhost:3001/translate";
+
+async function translateText(text, targetLang) {
+  try {
+    const response = await fetch(translationServiceUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text: text,
+        source: 'auto',
+        target: targetLang
+      })
+    });
+    
+    const data = await response.json();
+    return data.translatedText || text;
+  } catch (error) {
+    console.error('Translation error:', error);
+    return text; // Return original text if translation fails
+  }
+}
+
+async function sendMessage(){
+  const input = document.getElementById('msg');
+  const text = input.value.trim();
+  if(!text) return;
+  
+  // Display original message in chat
+  appendMessage('user', text);
+  input.value = '';
+  
+  // Reset scroll indicator
+  input.classList.remove('scroll-indicator');
+  
+  // Send message to chat API
+  try {
+    const res = await fetch(chatApiUrl, {
+      method: 'POST', 
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({message: text})
+    });
+    
+    if (!res.ok) {
+      throw new Error('HTTP error! status: ' + res.status);
+    }
+    
+    const j = await res.json();
+    
+    // Display bot reply
+    appendMessage('bot', j.reply || 'Sorry, I couldn\'t process that request.');
+  } catch (error) {
+    console.error('Error sending message:', error);
+    appendMessage('bot', 'Sorry, there was an error processing your request. Please try again.');
+  }
+}
+
+function appendMessage(who, txt){
+  const box = document.getElementById('chatbox');
+  const el = document.createElement('div');
+  el.className = `message ${who}-message`;
+  
+  // Format the text with markdown-like features for headers and lists
+  let formattedText = escapeHtml(txt);
+  
+  // Convert markdown-like headers (##) to HTML headers
+  formattedText = formattedText.replace(/## (.*?)(?=\n|$)/g, '<div style="margin: 8px 0; font-weight: bold; color: #333; font-size: 1.1em;">$1</div>');
+  
+  // Convert markdown-like bold text (**text**) to HTML bold
+  formattedText = formattedText.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  
+  // Convert markdown-like lists (- item) to HTML lists, but not at the beginning of the text
+  // First handle list items that come after a newline
+  formattedText = formattedText.replace(/\n- (.*?)(?=\n|$)/g, '<br>• $1');
+  
+  // Then handle list items at the beginning of the text
+  if (formattedText.startsWith('- ')) {
+    formattedText = '• ' + formattedText.substring(2);
+  }
+  
+  // Remove extra line breaks at the beginning
+  formattedText = formattedText.replace(/^\n+/, '');
+  
+  el.innerHTML = `<div class="message-content">${formattedText}</div>`;
+  
+  box.appendChild(el);
+  box.scrollTop = box.scrollHeight;
+}
+
+function escapeHtml(str){ 
+  return str.replace(/[&<>"']/g, function(m){
+    return{
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":"&#39;"
+    }[m];
+  }); 
+}
+
+// Handle scroll indicator for input field
+function handleInputScroll(input) {
+  if (input.scrollHeight > input.clientHeight) {
+    input.classList.add('scroll-indicator');
+  } else {
+    input.classList.remove('scroll-indicator');
+  }
+}
+
+// Add event listeners when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('send').addEventListener('click', sendMessage);
+  document.getElementById('msg').addEventListener('keydown', function(e){ 
+    if(e.key==='Enter'){ 
+      sendMessage(); 
+      e.preventDefault(); 
+    }
+  });
+});
+</script>
+{% endblock %}

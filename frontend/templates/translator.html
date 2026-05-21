@@ -1,0 +1,1841 @@
+{% extends "base.html" %}
+
+{% block content %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<div class="translator-container">
+  <h1>Translator</h1>
+
+  <!-- Input Section -->
+  <div class="input-section">
+    <div class="input-tabs">
+      <button class="tab-btn active" onclick="switchTab('text')">📝 Text</button>
+      <!-- Audio, Image, and Video tabs removed as requested -->
+    </div>
+
+    <!-- Text Input Tab -->
+    <div id="text-tab" class="tab-content active">
+      <div class="input-group">
+        <label for="textInput">Enter or paste text to translate:</label>
+        <textarea id="textInput" placeholder="Type or paste your text here..." rows="6"></textarea>
+        <div class="char-count"><span id="charCount">0</span> characters</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Language Selection -->
+  <div class="language-section">
+    <div class="language-row">
+      <div class="language-select-group">
+        <label for="sourceLanguage">Source Language:</label>
+        <select id="sourceLanguage">
+          <option value="auto">Auto-detect</option>
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="es">Español (Spanish)</option>
+          <option value="fr">Français (French)</option>
+          <option value="de">Deutsch (German)</option>
+          <option value="ja">日本語 (Japanese)</option>
+          <option value="zh">中文 (Chinese)</option>
+          <option value="ru">Русский (Russian)</option>
+          <option value="ar">العربية (Arabic)</option>
+          <option value="pt">Português (Portuguese)</option>
+          <option value="it">Italiano (Italian)</option>
+          <option value="ko">한국어 (Korean)</option>
+          <option value="af">Afrikaans</option>
+          <option value="sq">Shqip (Albanian)</option>
+          <option value="am">አማርኛ (Amharic)</option>
+          <option value="hy">Հայերեն (Armenian)</option>
+          <option value="az">Azərbaycan (Azerbaijani)</option>
+          <option value="eu">Euskara (Basque)</option>
+          <option value="be">Беларуская (Belarusian)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="bs">Bosanski (Bosnian)</option>
+          <option value="bg">Български (Bulgarian)</option>
+          <option value="ca">Català (Catalan)</option>
+          <option value="ceb">Cebuano</option>
+          <option value="ny">Chichewa</option>
+          <option value="zh-CN">简体中文 (Chinese Simplified)</option>
+          <option value="zh-TW">繁體中文 (Chinese Traditional)</option>
+          <option value="co">Corsu (Corsican)</option>
+          <option value="hr">Hrvatski (Croatian)</option>
+          <option value="cs">Čeština (Czech)</option>
+          <option value="da">Dansk (Danish)</option>
+          <option value="nl">Nederlands (Dutch)</option>
+          <option value="eo">Esperanto</option>
+          <option value="et">Eesti (Estonian)</option>
+          <option value="tl">Filipino</option>
+          <option value="fi">Suomi (Finnish)</option>
+          <option value="fy">Frysk (Frisian)</option>
+          <option value="gl">Galego (Galician)</option>
+          <option value="ka">ქართული (Georgian)</option>
+          <option value="el">Ελληνικά (Greek)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+          <option value="ht">Kreyòl Ayisyen (Haitian Creole)</option>
+          <option value="ha">Hausa</option>
+          <option value="haw">ʻŌlelo Hawaiʻi (Hawaiian)</option>
+          <option value="iw">עברית (Hebrew)</option>
+          <option value="he">עברית (Hebrew)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="ml">മലയാളം (Malayalam)</option>
+          <option value="or">ଓଡ଼ିଆ (Odia)</option>
+          <option value="sd">سنڌي (Sindhi)</option>
+          <option value="ur">اردو (Urdu)</option>
+          <option value="ne">नेपाली (Nepali)</option>
+          <option value="si">සිංහල (Sinhala)</option>
+          <option value="my">မြန်မာ (Myanmar/Burmese)</option>
+          <option value="km">ខ្មែរ (Khmer)</option>
+          <option value="lo">ລາວ (Lao)</option>
+          <option value="th">ไทย (Thai)</option>
+          <option value="vi">Tiếng Việt (Vietnamese)</option>
+          <option value="id">Bahasa Indonesia (Indonesian)</option>
+          <option value="ms">Bahasa Melayu (Malay)</option>
+          <option value="jw">Jawa (Javanese)</option>
+          <option value="su">Basa Sunda (Sundanese)</option>
+          <option value="hu">Magyar (Hungarian)</option>
+          <option value="is">Íslenska (Icelandic)</option>
+          <option value="ga">Gaeilge (Irish)</option>
+          <option value="kk">Қазақша (Kazakh)</option>
+          <option value="ky">Кыргызча (Kyrgyz)</option>
+          <option value="ku">Kurdî (Kurdish)</option>
+          <option value="lb">Lëtzebuergesch (Luxembourgish)</option>
+          <option value="mk">Македонски (Macedonian)</option>
+          <option value="mg">Malagasy</option>
+          <option value="mt">Malti (Maltese)</option>
+          <option value="mi">Māori</option>
+          <option value="mn">Монгол (Mongolian)</option>
+          <option value="ps">پښتو (Pashto)</option>
+          <option value="fa">فارسی (Persian)</option>
+          <option value="pl">Polski (Polish)</option>
+          <option value="ro">Română (Romanian)</option>
+          <option value="sm">Gagana Samoa (Samoan)</option>
+          <option value="gd">Gàidhlig (Scots Gaelic)</option>
+          <option value="sr">Српски (Serbian)</option>
+          <option value="st">Sesotho</option>
+          <option value="sn">Shona</option>
+          <option value="sk">Slovenčina (Slovak)</option>
+          <option value="sl">Slovenščina (Slovenian)</option>
+          <option value="so">Soomaali (Somali)</option>
+          <option value="sw">Kiswahili (Swahili)</option>
+          <option value="sv">Svenska (Swedish)</option>
+          <option value="tg">Тоҷикӣ (Tajik)</option>
+          <option value="tt">Татар (Tatar)</option>
+          <option value="tr">Türkçe (Turkish)</option>
+          <option value="tk">Türkmen (Turkmen)</option>
+          <option value="uk">Українська (Ukrainian)</option>
+          <option value="ug">ئۇيغۇرچە (Uyghur)</option>
+          <option value="uz">O'zbek (Uzbek)</option>
+          <option value="cy">Cymraeg (Welsh)</option>
+          <option value="xh">isiXhosa (Xhosa)</option>
+          <option value="yi">ייִדיש (Yiddish)</option>
+          <option value="yo">Yorùbá (Yoruba)</option>
+          <option value="zu">isiZulu (Zulu)</option>
+        </select>
+      </div>
+      
+      <button class="swap-btn" onclick="swapLanguages()" title="Swap languages">⇄</button>
+      
+      <div class="language-select-group">
+        <label for="targetLanguage">Target Language:</label>
+        <select id="targetLanguage">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="es">Español (Spanish)</option>
+          <option value="fr">Français (French)</option>
+          <option value="de">Deutsch (German)</option>
+          <option value="ja">日本語 (Japanese)</option>
+          <option value="zh">中文 (Chinese)</option>
+          <option value="ru">Русский (Russian)</option>
+          <option value="ar">العربية (Arabic)</option>
+          <option value="pt">Português (Portuguese)</option>
+          <option value="it">Italiano (Italian)</option>
+          <option value="ko">한국어 (Korean)</option>
+          <option value="af">Afrikaans</option>
+          <option value="sq">Shqip (Albanian)</option>
+          <option value="am">አማርኛ (Amharic)</option>
+          <option value="hy">Հայերեն (Armenian)</option>
+          <option value="az">Azərbaycan (Azerbaijani)</option>
+          <option value="eu">Euskara (Basque)</option>
+          <option value="be">Беларуская (Belarusian)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="bs">Bosanski (Bosnian)</option>
+          <option value="bg">Български (Bulgarian)</option>
+          <option value="ca">Català (Catalan)</option>
+          <option value="ceb">Cebuano</option>
+          <option value="ny">Chichewa</option>
+          <option value="zh-CN">简体中文 (Chinese Simplified)</option>
+          <option value="zh-TW">繁體中文 (Chinese Traditional)</option>
+          <option value="co">Corsu (Corsican)</option>
+          <option value="hr">Hrvatski (Croatian)</option>
+          <option value="cs">Čeština (Czech)</option>
+          <option value="da">Dansk (Danish)</option>
+          <option value="nl">Nederlands (Dutch)</option>
+          <option value="eo">Esperanto</option>
+          <option value="et">Eesti (Estonian)</option>
+          <option value="tl">Filipino</option>
+          <option value="fi">Suomi (Finnish)</option>
+          <option value="fy">Frysk (Frisian)</option>
+          <option value="gl">Galego (Galician)</option>
+          <option value="ka">ქართული (Georgian)</option>
+          <option value="el">Ελληνικά (Greek)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+          <option value="ht">Kreyòl Ayisyen (Haitian Creole)</option>
+          <option value="ha">Hausa</option>
+          <option value="haw">ʻŌlelo Hawaiʻi (Hawaiian)</option>
+          <option value="iw">עברית (Hebrew)</option>
+          <option value="he">עברית (Hebrew)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="ml">മലയാളം (Malayalam)</option>
+          <option value="or">ଓଡ଼ିଆ (Odia)</option>
+          <option value="sd">سنڌي (Sindhi)</option>
+          <option value="ur">اردو (Urdu)</option>
+          <option value="ne">नेपाली (Nepali)</option>
+          <option value="si">සිංහල (Sinhala)</option>
+          <option value="my">မြန်မာ (Myanmar/Burmese)</option>
+          <option value="km">ខ្មែរ (Khmer)</option>
+          <option value="lo">ລາວ (Lao)</option>
+          <option value="th">ไทย (Thai)</option>
+          <option value="vi">Tiếng Việt (Vietnamese)</option>
+          <option value="id">Bahasa Indonesia (Indonesian)</option>
+          <option value="ms">Bahasa Melayu (Malay)</option>
+          <option value="jw">Jawa (Javanese)</option>
+          <option value="su">Basa Sunda (Sundanese)</option>
+          <option value="hu">Magyar (Hungarian)</option>
+          <option value="is">Íslenska (Icelandic)</option>
+          <option value="ga">Gaeilge (Irish)</option>
+          <option value="kk">Қазақша (Kazakh)</option>
+          <option value="ky">Кыргызча (Kyrgyz)</option>
+          <option value="ku">Kurdî (Kurdish)</option>
+          <option value="lb">Lëtzebuergesch (Luxembourgish)</option>
+          <option value="mk">Македонски (Macedonian)</option>
+          <option value="mg">Malagasy</option>
+          <option value="mt">Malti (Maltese)</option>
+          <option value="mi">Māori</option>
+          <option value="mn">Монгол (Mongolian)</option>
+          <option value="ps">پښتو (Pashto)</option>
+          <option value="fa">فارسی (Persian)</option>
+          <option value="pl">Polski (Polish)</option>
+          <option value="ro">Română (Romanian)</option>
+          <option value="sm">Gagana Samoa (Samoan)</option>
+          <option value="gd">Gàidhlig (Scots Gaelic)</option>
+          <option value="sr">Српски (Serbian)</option>
+          <option value="st">Sesotho</option>
+          <option value="sn">Shona</option>
+          <option value="sk">Slovenčina (Slovak)</option>
+          <option value="sl">Slovenščina (Slovenian)</option>
+          <option value="so">Soomaali (Somali)</option>
+          <option value="sw">Kiswahili (Swahili)</option>
+          <option value="sv">Svenska (Swedish)</option>
+          <option value="tg">Тоҷикӣ (Tajik)</option>
+          <option value="tt">Татар (Tatar)</option>
+          <option value="tr">Türkçe (Turkish)</option>
+          <option value="tk">Türkmen (Turkmen)</option>
+          <option value="uk">Українська (Ukrainian)</option>
+          <option value="ug">ئۇيغۇرچە (Uyghur)</option>
+          <option value="uz">O'zbek (Uzbek)</option>
+          <option value="cy">Cymraeg (Welsh)</option>
+          <option value="xh">isiXhosa (Xhosa)</option>
+          <option value="yi">ייִדיש (Yiddish)</option>
+          <option value="yo">Yorùbá (Yoruba)</option>
+          <option value="zu">isiZulu (Zulu)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button id="translateBtn" class="primary-btn" onclick="translateContent()">
+      🌐 Translate
+    </button>
+    <button class="secondary-btn" onclick="clearAll()">
+      🗑️ Clear All
+    </button>
+  </div>
+
+  <!-- Processing Indicator -->
+  <div id="processingIndicator" class="processing-indicator" style="display: none;">
+    <div class="spinner"></div>
+    <p id="processingText">Processing...</p>
+  </div>
+
+  <!-- Results Section -->
+  <div id="resultsSection" class="results-section" style="display: none;">
+    <div class="result-header">
+      <h2>Translation Results</h2>
+      <div class="result-meta">
+        <span id="detectedSourceLang"></span>
+        <span> → </span>
+        <span id="targetLangLabel"></span>
+      </div>
+    </div>
+    
+    <div class="result-content">
+      <div class="original-content">
+        <h3>Original Content</h3>
+        <div id="originalContent" class="content-box"></div>
+      </div>
+      
+      <div class="translated-content">
+        <h3>Translated Content</h3>
+        <div id="translatedContent" class="content-box translated"></div>
+        <div class="result-actions">
+          <button class="icon-btn" onclick="copyTranslatedText()" title="Copy to clipboard">
+            📋 Copy
+          </button>
+          <button class="icon-btn" onclick="downloadTranslation()" title="Download as TXT">
+            💾 Download TXT
+          </button>
+          <button class="icon-btn" onclick="downloadPDF()" title="Download as PDF">
+            📄 Download PDF
+          </button>
+          <button class="icon-btn" onclick="speakTranslation()" title="Listen to translation">
+            🔊 Listen
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Translations History -->
+  <div id="historySection" class="history-section">
+    <div class="history-header">
+      <h2>📋 Recent Translations</h2>
+      <button class="clear-history-btn" onclick="clearHistory()">Clear History</button>
+    </div>
+    <div id="historyList" class="history-list"></div>
+  </div>
+  
+  <!-- Error Message -->
+  <div id="errorMessage" class="error-message" style="display: none;">
+    <span class="error-icon">⚠️</span>
+    <span id="errorText"></span>
+  </div>
+</div>
+
+<script>
+// Global variables
+let currentTab = 'text';
+
+// Initialize history display when page loads
+document.addEventListener('DOMContentLoaded', function() {
+  displayHistory();
+});
+
+// Tab switching functionality
+function switchTab(tabName) {
+  // Update tab buttons
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  // Update tab content
+  document.querySelectorAll('.tab-content').forEach(content => {
+    content.classList.remove('active');
+  });
+  document.getElementById(`${tabName}-tab`).classList.add('active');
+  
+  currentTab = tabName;
+  hideResults();
+  hideError();
+}
+
+// Character counter for text input
+document.getElementById('textInput').addEventListener('input', function() {
+  document.getElementById('charCount').textContent = this.value.length;
+});
+
+
+
+
+
+// Language swapping
+function swapLanguages() {
+  const sourceSelect = document.getElementById('sourceLanguage');
+  const targetSelect = document.getElementById('targetLanguage');
+  
+  const sourceValue = sourceSelect.value;
+  const targetValue = targetSelect.value;
+  
+  sourceSelect.value = targetValue;
+  targetSelect.value = sourceValue;
+}
+
+// Storage functionality
+function saveTranslationToStorage(original, translated, sourceLang, targetLang) {
+  const translationData = {
+    original_text: original,
+    translated_text: translated,
+    source_language: sourceLang,
+    target_language: targetLang,
+    timestamp: new Date().toISOString()
+  };
+  
+  // Get existing translations
+  let translations = JSON.parse(localStorage.getItem('translator_history') || '[]');
+  
+  // Prevent duplicate entries (same original text, same target language)
+  const isDuplicate = translations.some(item => 
+    item.original_text === original && 
+    item.target_language === targetLang
+  );
+  
+  if (isDuplicate) {
+    // Move existing duplicate to top instead of adding new entry
+    translations = translations.filter(item => 
+      !(item.original_text === original && item.target_language === targetLang)
+    );
+  }
+  
+  // Add new translation at the beginning
+  translations.unshift(translationData);
+  
+  // Keep only last 100 translations to prevent storage bloat
+  if (translations.length > 100) {
+    translations = translations.slice(0, 100);
+  }
+  
+  // Save to localStorage
+  localStorage.setItem('translator_history', JSON.stringify(translations));
+}
+
+function clearTranslationStorage() {
+  localStorage.removeItem('translator_history');
+}
+
+function loadRecentTranslations() {
+  const translations = JSON.parse(localStorage.getItem('translator_history') || '[]');
+  return translations;
+}
+
+function displayHistory() {
+  const translations = loadRecentTranslations();
+  const historyList = document.getElementById('historyList');
+  
+  if (translations.length === 0) {
+    historyList.innerHTML = '<p class="no-history">No saved translations available.</p>';
+    document.getElementById('historySection').style.display = 'none';
+    return;
+  }
+  
+  document.getElementById('historySection').style.display = 'block';
+  
+  let historyHTML = '';
+  const langNames = {
+    'en': 'English',
+    'hi': 'Hindi',
+    'te': 'Telugu',
+    'ta': 'Tamil',
+    'kn': 'Kannada',
+    'es': 'Spanish',
+    'fr': 'French',
+    'de': 'German',
+    'ja': 'Japanese',
+    'zh': 'Chinese',
+    'ru': 'Russian',
+    'ar': 'Arabic',
+    'pt': 'Portuguese',
+    'it': 'Italian',
+    'ko': 'Korean',
+    'af': 'Afrikaans',
+    'sq': 'Albanian',
+    'am': 'Amharic',
+    'hy': 'Armenian',
+    'az': 'Azerbaijani',
+    'eu': 'Basque',
+    'be': 'Belarusian',
+    'bn': 'Bengali',
+    'bs': 'Bosnian',
+    'bg': 'Bulgarian',
+    'ca': 'Catalan',
+    'ceb': 'Cebuano',
+    'ny': 'Chichewa',
+    'zh-CN': 'Chinese Simplified',
+    'zh-TW': 'Chinese Traditional',
+    'co': 'Corsican',
+    'hr': 'Croatian',
+    'cs': 'Czech',
+    'da': 'Danish',
+    'nl': 'Dutch',
+    'eo': 'Esperanto',
+    'et': 'Estonian',
+    'tl': 'Filipino',
+    'fi': 'Finnish',
+    'fy': 'Frisian',
+    'gl': 'Galician',
+    'ka': 'Georgian',
+    'el': 'Greek',
+    'gu': 'Gujarati',
+    'ht': 'Haitian Creole',
+    'ha': 'Hausa',
+    'haw': 'Hawaiian',
+    'iw': 'Hebrew',
+    'he': 'Hebrew',
+    'mr': 'Marathi',
+    'pa': 'Punjabi',
+    'ml': 'Malayalam',
+    'or': 'Odia',
+    'sd': 'Sindhi',
+    'ur': 'Urdu',
+    'ne': 'Nepali',
+    'si': 'Sinhala',
+    'my': 'Myanmar/Burmese',
+    'km': 'Khmer',
+    'lo': 'Lao',
+    'th': 'Thai',
+    'vi': 'Vietnamese',
+    'id': 'Indonesian',
+    'ms': 'Malay',
+    'jw': 'Javanese',
+    'su': 'Sundanese',
+    'hu': 'Hungarian',
+    'is': 'Icelandic',
+    'ga': 'Irish',
+    'kk': 'Kazakh',
+    'ky': 'Kyrgyz',
+    'ku': 'Kurdish',
+    'lb': 'Luxembourgish',
+    'mk': 'Macedonian',
+    'mg': 'Malagasy',
+    'mt': 'Maltese',
+    'mi': 'Māori',
+    'mn': 'Mongolian',
+    'ps': 'Pashto',
+    'fa': 'Persian',
+    'pl': 'Polish',
+    'ro': 'Romanian',
+    'sm': 'Samoan',
+    'gd': 'Scots Gaelic',
+    'sr': 'Serbian',
+    'st': 'Sesotho',
+    'sn': 'Shona',
+    'sk': 'Slovak',
+    'sl': 'Slovenian',
+    'so': 'Somali',
+    'sw': 'Swahili',
+    'sv': 'Swedish',
+    'tg': 'Tajik',
+    'tt': 'Tatar',
+    'tr': 'Turkish',
+    'tk': 'Turkmen',
+    'uk': 'Ukrainian',
+    'ug': 'Uyghur',
+    'uz': 'Uzbek',
+    'cy': 'Welsh',
+    'xh': 'Xhosa',
+    'yi': 'Yiddish',
+    'yo': 'Yoruba',
+    'zu': 'Zulu'
+  };
+  
+  translations.forEach((translation, index) => {
+    const sourceLang = langNames[translation.source_language] || translation.source_language;
+    const targetLang = langNames[translation.target_language] || translation.target_language;
+    const timestamp = new Date(translation.timestamp).toLocaleString();
+    
+    historyHTML += `
+      <div class="history-item">
+        <div class="history-header-item">
+          <span class="history-languages">${sourceLang} → ${targetLang}</span>
+          <span class="history-timestamp">${timestamp}</span>
+        </div>
+        <div class="history-content">
+          <div class="history-original">
+            <strong>Input text:</strong>
+            <p>${translation.original_text}</p>
+          </div>
+          <div class="history-translated">
+            <strong>Translated text:</strong>
+            <p>${translation.translated_text}</p>
+          </div>
+        </div>
+        <div class="history-actions">
+          <button class="history-action-btn" onclick="loadTranslation(${index})">Load</button>
+          <button class="history-action-btn" onclick="copyHistoryTranslation(${index})">Copy</button>
+        </div>
+      </div>
+    `;
+  });
+  
+  historyList.innerHTML = historyHTML;
+}
+
+function loadTranslation(index) {
+  const translations = loadRecentTranslations();
+  if (index >= 0 && index < translations.length) {
+    const translation = translations[index];
+    
+    // Set the language selectors
+    document.getElementById('sourceLanguage').value = translation.source_language;
+    document.getElementById('targetLanguage').value = translation.target_language;
+    
+    // Display the translation in results
+    displayResults(translation.original_text, translation.translated_text, translation.detected_source);
+    
+    // Scroll to results
+    document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function copyHistoryTranslation(index) {
+  const translations = loadRecentTranslations();
+  if (index >= 0 && index < translations.length) {
+    const translation = translations[index];
+    navigator.clipboard.writeText(translation.translated_text).then(() => {
+      // Show temporary confirmation
+      const buttons = document.querySelectorAll('.history-action-btn');
+      const clickedButton = event.target;
+      const originalText = clickedButton.textContent;
+      clickedButton.textContent = '✓ Copied!';
+      setTimeout(() => {
+        clickedButton.textContent = originalText;
+      }, 2000);
+    });
+  }
+}
+
+function clearHistory() {
+  clearTranslationStorage();
+  displayHistory();
+  // Show confirmation
+  const btn = event.target;
+  const originalText = btn.textContent;
+  btn.textContent = '✓ Cleared!';
+  setTimeout(() => {
+    btn.textContent = originalText;
+  }, 2000);
+}
+
+// Translation function
+async function translateContent() {
+  let textToTranslate = '';
+  
+  // Get text from text input only
+  textToTranslate = document.getElementById('textInput').value.trim();
+  
+  if (!textToTranslate) {
+    showError('Please provide content to translate');
+    return;
+  }
+  
+  const sourceLang = document.getElementById('sourceLanguage').value;
+  const targetLang = document.getElementById('targetLanguage').value;
+  
+  if (sourceLang === targetLang && sourceLang !== 'auto') {
+    showError('Source and target languages cannot be the same. Please select different languages.');
+    return;
+  }
+  
+  // Validate language selection
+  if (!targetLang || targetLang === '') {
+    showError('Please select a target language');
+    return;
+  }
+  
+  showProcessing('Translating content... This may take a few seconds.');
+  
+  try {
+    const response = await fetch('/api/translate/universal', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        text: textToTranslate,
+        source_language: sourceLang,
+        target_language: targetLang
+      })
+    });
+    
+    const result = await response.json();
+    
+    if (response.ok) {
+      if (!result.translated_text || result.translated_text.trim() === '') {
+        throw new Error('Translation service returned empty result. Please try again.');
+      }
+      displayResults(result.original_text, result.translated_text, result.detected_source);
+      hideProcessing();
+    } else {
+      throw new Error(result.error || 'Translation failed');
+    }
+  } catch (error) {
+    hideProcessing();
+    console.error('Translation error:', error);
+    
+    // Show user-friendly error message
+    let errorMessage = 'Translation failed: ';
+    if (error.message.includes('not available for this language pair')) {
+      errorMessage = 'This language combination is not supported. Please try a different target language.';
+    } else if (error.message.includes('network') || error.message.includes('connection')) {
+      errorMessage = 'Network error. Please check your internet connection and try again.';
+    } else if (error.message.includes('empty result')) {
+      errorMessage = 'Could not translate the text. The text might be too short or in an unsupported format. Please try again.';
+    } else {
+      errorMessage = 'Translation failed: ' + error.message;
+    }
+    showError(errorMessage);
+  }
+}
+
+function displayResults(original, translated, detectedSource) {
+  document.getElementById('originalContent').textContent = original;
+  document.getElementById('translatedContent').textContent = translated;
+  
+  // Save to storage
+  const sourceLang = document.getElementById('sourceLanguage').value;
+  const targetLang = document.getElementById('targetLanguage').value;
+  saveTranslationToStorage(original, translated, sourceLang, targetLang);
+  
+  // Immediately update history display without page refresh
+  displayHistory();
+  
+  // Display detected source language
+  const langNames = {
+    'en': 'English',
+    'hi': 'Hindi',
+    'te': 'Telugu',
+    'ta': 'Tamil',
+    'kn': 'Kannada',
+    'es': 'Spanish',
+    'fr': 'French',
+    'de': 'German',
+    'ja': 'Japanese',
+    'zh': 'Chinese',
+    'ru': 'Russian',
+    'ar': 'Arabic',
+    'pt': 'Portuguese',
+    'it': 'Italian',
+    'ko': 'Korean',
+    'af': 'Afrikaans',
+    'sq': 'Albanian',
+    'am': 'Amharic',
+    'hy': 'Armenian',
+    'az': 'Azerbaijani',
+    'eu': 'Basque',
+    'be': 'Belarusian',
+    'bn': 'Bengali',
+    'bs': 'Bosnian',
+    'bg': 'Bulgarian',
+    'ca': 'Catalan',
+    'ceb': 'Cebuano',
+    'ny': 'Chichewa',
+    'zh-CN': 'Chinese Simplified',
+    'zh-TW': 'Chinese Traditional',
+    'co': 'Corsican',
+    'hr': 'Croatian',
+    'cs': 'Czech',
+    'da': 'Danish',
+    'nl': 'Dutch',
+    'eo': 'Esperanto',
+    'et': 'Estonian',
+    'tl': 'Filipino',
+    'fi': 'Finnish',
+    'fy': 'Frisian',
+    'gl': 'Galician',
+    'ka': 'Georgian',
+    'el': 'Greek',
+    'gu': 'Gujarati',
+    'ht': 'Haitian Creole',
+    'ha': 'Hausa',
+    'haw': 'Hawaiian',
+    'iw': 'Hebrew',
+    'he': 'Hebrew',
+    'mr': 'Marathi',
+    'pa': 'Punjabi',
+    'ml': 'Malayalam',
+    'or': 'Odia',
+    'sd': 'Sindhi',
+    'ur': 'Urdu',
+    'ne': 'Nepali',
+    'si': 'Sinhala',
+    'my': 'Myanmar/Burmese',
+    'km': 'Khmer',
+    'lo': 'Lao',
+    'th': 'Thai',
+    'vi': 'Vietnamese',
+    'id': 'Indonesian',
+    'ms': 'Malay',
+    'jw': 'Javanese',
+    'su': 'Sundanese',
+    'hu': 'Hungarian',
+    'is': 'Icelandic',
+    'ga': 'Irish',
+    'kk': 'Kazakh',
+    'ky': 'Kyrgyz',
+    'ku': 'Kurdish',
+    'lb': 'Luxembourgish',
+    'mk': 'Macedonian',
+    'mg': 'Malagasy',
+    'mt': 'Maltese',
+    'mi': 'Māori',
+    'mn': 'Mongolian',
+    'ps': 'Pashto',
+    'fa': 'Persian',
+    'pl': 'Polish',
+    'ro': 'Romanian',
+    'sm': 'Samoan',
+    'gd': 'Scots Gaelic',
+    'sr': 'Serbian',
+    'st': 'Sesotho',
+    'sn': 'Shona',
+    'sk': 'Slovak',
+    'sl': 'Slovenian',
+    'so': 'Somali',
+    'sw': 'Swahili',
+    'sv': 'Swedish',
+    'tg': 'Tajik',
+    'tt': 'Tatar',
+    'tr': 'Turkish',
+    'tk': 'Turkmen',
+    'uk': 'Ukrainian',
+    'ug': 'Uyghur',
+    'uz': 'Uzbek',
+    'cy': 'Welsh',
+    'xh': 'Xhosa',
+    'yi': 'Yiddish',
+    'yo': 'Yoruba',
+    'zu': 'Zulu'
+  };
+  
+  document.getElementById('detectedSourceLang').textContent = 
+    detectedSource ? `${langNames[detectedSource] || detectedSource}` : 'Auto-detected';
+  
+  const targetLangCode = document.getElementById('targetLanguage').value;
+  document.getElementById('targetLangLabel').textContent = langNames[targetLangCode] || targetLangCode;
+  
+  document.getElementById('resultsSection').style.display = 'block';
+  window.scrollTo({ top: document.getElementById('resultsSection').offsetTop, behavior: 'smooth' });
+}
+
+function hideResults() {
+  document.getElementById('resultsSection').style.display = 'none';
+}
+
+function showProcessing(message) {
+  document.getElementById('processingText').textContent = message;
+  document.getElementById('processingIndicator').style.display = 'flex';
+}
+
+function hideProcessing() {
+  document.getElementById('processingIndicator').style.display = 'none';
+}
+
+function showError(message) {
+  document.getElementById('errorText').textContent = message;
+  document.getElementById('errorMessage').style.display = 'flex';
+  setTimeout(() => {
+    hideError();
+  }, 5000);
+}
+
+function hideError() {
+  document.getElementById('errorMessage').style.display = 'none';
+}
+
+function copyTranslatedText() {
+  const translatedText = document.getElementById('translatedContent').textContent;
+  navigator.clipboard.writeText(translatedText).then(() => {
+    // Show success feedback
+    const btn = event.target;
+    const originalText = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => {
+      btn.textContent = originalText;
+    }, 2000);
+  });
+}
+
+function downloadTranslation() {
+  const translatedText = document.getElementById('translatedContent').textContent;
+  const blob = new Blob([translatedText], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'translation.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  const translatedText = document.getElementById('translatedContent').textContent;
+  
+  if (!translatedText) {
+    alert('No translated content to download');
+    return;
+  }
+  
+  // Create a new jsPDF instance
+  const doc = new jsPDF();
+  
+  // Add title
+  doc.setFontSize(18);
+  doc.text('Translation Result', 20, 20);
+  
+  // Add some spacing
+  doc.setFontSize(12);
+  const pageWidth = doc.internal.pageSize.width;
+  const margins = { left: 20, right: 20 };
+  const maxWidth = pageWidth - margins.left - margins.right;
+  
+  // Split the text into lines that fit on the page
+  const lines = doc.splitTextToSize(translatedText, maxWidth);
+  
+  // Position for the text (starting after the title)
+  let yPos = 40;
+  
+  // Add the text to the PDF
+  for (let i = 0; i < lines.length; i++) {
+    // If we're near the bottom of the page, add a new page
+    if (yPos > doc.internal.pageSize.height - 20) {
+      doc.addPage();
+      yPos = 20;
+    }
+    
+    doc.text(lines[i], margins.left, yPos);
+    yPos += 8; // Move down for the next line
+  }
+  
+  // Save the PDF
+  doc.save('translation.pdf');
+}
+
+function speakTranslation() {
+  const translatedText = document.getElementById('translatedContent').textContent;
+  
+  // Check if there's text to speak
+  if (!translatedText || translatedText.trim() === '') {
+    alert('No translation available to speak');
+    return;
+  }
+  
+  if ('speechSynthesis' in window) {
+    // Cancel any ongoing speech gracefully
+    if (speechSynthesis.speaking) {
+      speechSynthesis.cancel();
+      // Wait a bit before starting new speech
+      setTimeout(() => startSpeaking(translatedText), 100);
+    } else {
+      startSpeaking(translatedText);
+    }
+  } else {
+    alert('Text-to-speech is not supported in your browser');
+  }
+}
+
+function startSpeaking(text) {
+  const targetLang = document.getElementById('targetLanguage').value;
+  // Find the listen button
+  const speakButton = Array.from(document.querySelectorAll('.result-actions button'))
+    .find(btn => btn.textContent.includes('Listen') || btn.textContent.includes('Stop'));
+  
+  // Disable button during speech
+  if (speakButton) {
+    speakButton.disabled = true;
+    speakButton.textContent = '🔊 Starting...';
+  }
+  
+  const utterance = new SpeechSynthesisUtterance(text);
+  
+  // Set speech properties
+  utterance.rate = 0.9; // Slightly slower for clarity
+  utterance.pitch = 1.0;
+  utterance.volume = 1.0;
+  
+  // Get available voices
+  let voices = speechSynthesis.getVoices();
+  
+  // If voices are not loaded yet, wait for them
+  if (voices.length === 0) {
+    speechSynthesis.onvoiceschanged = function() {
+      voices = speechSynthesis.getVoices();
+      setVoiceAndSpeak(utterance, voices, targetLang, speakButton);
+    };
+  } else {
+    setVoiceAndSpeak(utterance, voices, targetLang, speakButton);
+  }
+}
+
+function setVoiceAndSpeak(utterance, voices, targetLang, speakButton) {
+  // Try to find a voice that matches the target language
+  let voice = null;
+  
+  // Handle special cases for language codes
+  const langVariants = {
+    'zh-CN': ['zh-CN', 'zh-Hans', 'zh'],
+    'zh-TW': ['zh-TW', 'zh-Hant', 'zh'],
+    'iw': ['he', 'he-IL', 'iw'],
+    'he': ['he', 'he-IL', 'iw'],
+    'zh': ['zh-CN', 'zh-Hans', 'zh', 'zh-TW']
+  };
+  
+  // Get possible language code variants to try
+  const codesToTry = langVariants[targetLang] || [targetLang];
+  
+  // First pass: exact match or startsWith match for any of the codes
+  for (const code of codesToTry) {
+    voice = voices.find(v => v.lang === code || v.lang.startsWith(code + '-'));
+    if (voice) break;
+  }
+  
+  // Second pass: any partial match
+  if (!voice) {
+    for (const code of codesToTry) {
+      voice = voices.find(v => v.lang.includes(code));
+      if (voice) break;
+    }
+  }
+  
+  // Fallback: default voice or first available
+  if (!voice) {
+    voice = voices.find(v => v.default) || voices[0];
+  }
+  
+  if (voice) {
+    utterance.voice = voice;
+  }
+  
+  // Event handlers for better UX
+  utterance.onstart = function() {
+    console.log('Speech started');
+    if (speakButton) {
+      speakButton.disabled = false;
+      speakButton.classList.add('speaking');
+      speakButton.textContent = '⏹️ Stop';
+      speakButton.onclick = stopSpeaking;
+    }
+  };
+  
+  utterance.onend = function() {
+    console.log('Speech completed successfully');
+    resetSpeakButton(speakButton);
+  };
+  
+  utterance.onerror = function(event) {
+    console.error('Speech error:', event);
+    
+    // Handle different error types - don't alert for interruptions
+    if (event.error === 'interrupted') {
+      console.log('Speech was interrupted by user');
+    } else if (event.error === 'canceled') {
+      console.log('Speech was canceled');
+    } else if (event.error === 'not-allowed') {
+      console.log('User permission not granted');
+      alert('Please allow microphone/speech permissions in your browser settings');
+    } else {
+      // Don't show error for common interruption errors
+      console.warn('Speech synthesis error:', event.error);
+    }
+    
+    resetSpeakButton(speakButton);
+  };
+  
+  // Start speaking
+  speechSynthesis.speak(utterance);
+}
+
+function stopSpeaking() {
+  if (speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    console.log('Speech stopped by user');
+  }
+  // Find the listen button
+  const speakButton = Array.from(document.querySelectorAll('.result-actions button'))
+    .find(btn => btn.textContent.includes('Listen') || btn.textContent.includes('Stop'));
+  resetSpeakButton(speakButton);
+}
+
+function resetSpeakButton(button) {
+  if (button) {
+    button.disabled = false;
+    button.classList.remove('speaking');
+    button.textContent = '🔊 Listen';
+    button.onclick = speakTranslation;
+  }
+}
+
+function clearAll() {
+  // Clear text input
+  document.getElementById('textInput').value = '';
+  document.getElementById('charCount').textContent = '0';
+  
+  // Reset language selectors
+  document.getElementById('sourceLanguage').value = 'auto';
+  document.getElementById('targetLanguage').value = '{{ session.get("language", "en") }}';
+  
+  // Hide results and errors
+  hideResults();
+  hideError();
+  
+  // Clear storage
+  clearTranslationStorage();
+  
+  // Switch back to text tab
+  switchTab('text');
+  document.querySelectorAll('.tab-btn')[0].classList.add('active');
+}
+</script>
+
+<style>
+.translator-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Input Tabs */
+.input-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 0.75rem 1.5rem;
+  background: #f0f0f0;
+  border: none;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  color: black;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.tab-btn:hover:not(.active) {
+  background: #e0e0e0;
+  color: black;
+}
+
+/* Tab Content */
+.tab-content {
+  display: none;
+  padding: 1.5rem;
+  background: #fafafa;
+  border-radius: 0 8px 8px 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Text Input */
+.input-group {
+  position: relative;
+}
+
+#textInput {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 0.85rem;
+  color: #999;
+  margin-top: 0.5rem;
+}
+
+/* Audio Options */
+.audio-options {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+/* Image Options */
+.image-options {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+/* Video Options */
+.video-options {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.option-card {
+  flex: 1;
+  min-width: 250px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.option-card:hover {
+  border-color: #667eea;
+  background: #f8f9ff;
+  transform: translateY(-2px);
+}
+
+.option-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.option-card h3 {
+  margin: 0 0 0.5rem 0;
+  color: #555;
+  font-size: 1.2rem;
+}
+
+.option-card p {
+  color: #666;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.camera-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.camera-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.camera-preview {
+  margin-top: 1rem;
+}
+
+#cameraVideo,
+#videoCameraVideo {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+.camera-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.capture-button {
+  background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.capture-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+.close-camera-button {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.close-camera-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+}
+
+.record-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.record-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.record-button.recording {
+  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0); }
+}
+
+.recording-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  color: #ff4444;
+  font-weight: 500;
+}
+
+.recording-dot {
+  width: 10px;
+  height: 10px;
+  background: #ff4444;
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Upload Areas */
+.upload-area {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.upload-area:hover, .upload-area.drag-over {
+  border-color: #667eea;
+  background: #f8f9ff;
+}
+
+.upload-content {
+  color: #666;
+}
+
+.upload-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.file-types {
+  font-size: 0.9rem;
+  color: #999;
+  margin-top: 0.5rem;
+}
+
+/* Preview Containers */
+.preview-container {
+  position: relative;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+#previewImage {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 4px;
+}
+
+#previewAudio, #previewVideo {
+  width: 100%;
+  border-radius: 4px;
+}
+
+.remove-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.extracted-text {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #e8f5e9;
+  border-radius: 4px;
+  border-left: 4px solid #4caf50;
+}
+
+.extracted-text h3 {
+  margin-top: 0;
+  color: #2e7d32;
+  font-size: 1.1rem;
+}
+
+.extracted-text div {
+  background: white;
+  padding: 0.75rem;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+  white-space: pre-wrap;
+  min-height: 50px;
+}
+
+/* Language Selection */
+.language-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.language-row {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.language-select-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.language-select-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #555;
+}
+
+#sourceLanguage, #targetLanguage {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.swap-btn {
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.swap-btn:hover {
+  background: #5a6fd8;
+  transform: rotate(180deg);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.primary-btn, .secondary-btn {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  flex: 1;
+  min-width: 150px;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.secondary-btn {
+  background: #f5f5f5;
+  color: #666;
+  border: 1px solid #ddd;
+}
+
+.secondary-btn:hover {
+  background: #e0e0e0;
+}
+
+/* Processing Indicator */
+.processing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #fff3e0;
+  border-radius: 4px;
+  margin: 1rem 0;
+  border-left: 4px solid #ff9800;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #ffd54f;
+  border-top: 3px solid #ff9800;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Results Section */
+.results-section {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+.result-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.result-header h2 {
+  margin: 0 0 0.5rem 0;
+  color: #667eea;
+}
+
+.result-meta {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.result-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.original-content, .translated-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.original-content h3, .translated-content h3 {
+  margin: 0 0 1rem 0;
+  color: #555;
+}
+
+.content-box {
+  flex: 1;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fafafa;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  max-height: 300px;
+}
+
+.content-box.translated {
+  background: #e3f2fd;
+  border-color: #bbdefb;
+}
+
+.result-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.icon-btn {
+  padding: 0.5rem 1rem;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  color: black;
+}
+
+.icon-btn:hover {
+  background: #e0e0e0;
+  transform: translateY(-1px);
+  color: black;
+}
+
+.icon-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.icon-btn.speaking {
+  animation: pulse 1.5s infinite;
+  background: #ffebee;
+  border-color: #f44336;
+  color: #d32f2f;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* History Section */
+.history-section {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  display: none;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.history-header h2 {
+  margin: 0;
+  color: #667eea;
+}
+
+.clear-history-btn {
+  background: #f44336;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.clear-history-btn:hover {
+  background: #d32f2f;
+  transform: translateY(-1px);
+}
+
+.history-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.history-item {
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.history-header-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.history-languages {
+  font-weight: 500;
+  color: #667eea;
+}
+
+.history-timestamp {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.history-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.history-original, .history-translated {
+  background: white;
+  padding: 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #eee;
+}
+
+.history-original strong, .history-translated strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #555;
+}
+
+.history-original p, .history-translated p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #666;
+}
+
+.history-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.history-action-btn {
+  padding: 0.4rem 0.8rem;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.history-action-btn:hover {
+  background: #5a6fd8;
+  transform: translateY(-1px);
+}
+
+.no-history {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 2rem;
+}
+
+/* Error Message */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #ffebee;
+  border-radius: 4px;
+  margin: 1rem 0;
+  border-left: 4px solid #f44336;
+  color: #c62828;
+}
+
+.error-icon {
+  font-size: 1.2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .language-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .swap-btn {
+    align-self: center;
+    margin: 1rem 0;
+  }
+  
+  .result-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .result-actions {
+    justify-content: center;
+  }
+  
+  .input-tabs {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .tab-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .upload-area {
+    padding: 1rem;
+  }
+  
+  .upload-icon {
+    font-size: 2rem;
+  }
+}
+</style>
+{% endblock %}

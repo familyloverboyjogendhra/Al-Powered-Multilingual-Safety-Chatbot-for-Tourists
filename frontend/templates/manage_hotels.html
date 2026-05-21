@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Hotels</h2>
+<form method="post">
+  <input name="name" placeholder="Hotel name" required><br>
+  <input name="location" placeholder="Location"><br>
+  <input name="price" placeholder="Price"><br><br>
+  <button>Add Hotel</button>
+</form>
+<ul>
+{% for h in hotels %}<li>{{ h[1] }} - {{ h[2] }} - {{ h[3] }}</li>{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Guide - Safety Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <style>
+    /* Enhanced inline styles for better UX */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    .nav {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+    
+    .nav a:hover {
+      background-color: rgba(255,255,255,0.2);
+    }
+    
+    .nav .right {
+      margin-left: auto;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      color: white;
+    }
+    
+    /* Language Selector Styling */
+    #languageSelector {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 0.5rem center;
+      background-size: 16px;
+      padding-right: 2rem !important;
+    }
+    
+    #languageSelector option {
+      background: #667eea;
+      color: white;
+      padding: 10px;
+      font-size: 16px;
+    }
+    
+    .nav .right a {
+      padding: 0.5rem 1rem;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 2rem;
+    }
+    
+    .error {
+      color: #d32f2f;
+      background-color: #ffebee;
+      padding: 1rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      border-left: 4px solid #d32f2f;
+    }
+    
+    .success {
+      color: #388e3c;
+      background-color: #e8f5e9;
+      padding: 1rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      border-left: 4px solid #388e3c;
+    }
+    
+    h1, h2, h3 {
+      color: #667eea;
+      margin-bottom: 1.5rem;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea,
+    select {
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+    }
+    
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+    }
+    
+    button, input[type="submit"] {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.2s ease;
+    }
+    
+    button:hover, input[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    button:active, input[type="submit"]:active {
+      transform: translateY(0);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    
+    table th {
+      background-color: #667eea;
+      color: white;
+      padding: 1rem;
+      text-align: left;
+    }
+    
+    table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    
+    table tr:hover {
+      background-color: #f5f5f5;
+    }
+    
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #555;
+    }
+    
+    small {
+      display: block;
+      color: #999;
+      margin-top: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-container">
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('cities_view') }}">Cities</a>
+      <a href="{{ url_for('places_view') }}">Places</a>
+      <a href="{{ url_for('emergency_view') }}">Emergency</a>
+      
+      <a href="{{ url_for('translator') }}">Translator</a>
+      <a href="{{ url_for('chat') }}">Chatbot</a>
+      <a href="{{ url_for('feedback') }}">Feedback</a>
+    </div>
+
+    <div class="right">
+      <!-- Language Selector -->
+      <div style="display: flex; flex-direction: column; align-items: flex-end;">
+        <label for="languageSelector" style="font-size: 12px; color: rgba(255,255,255,0.8); margin-bottom: 2px;">Language</label>
+        <select id="languageSelector" onchange="changeLanguage()" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 0.5rem 1rem; border-radius: 4px; font-size: 16px; cursor: pointer;">
+          <option value="en" {% if session.get('language', 'en') == 'en' %}selected{% endif %}>English</option>
+          <option value="hi" {% if session.get('language', 'en') == 'hi' %}selected{% endif %}>हिन्दी</option>
+          <option value="te" {% if session.get('language', 'en') == 'te' %}selected{% endif %}>తెలుగు</option>
+          <option value="ta" {% if session.get('language', 'en') == 'ta' %}selected{% endif %}>தமிழ்</option>
+          <option value="kn" {% if session.get('language', 'en') == 'kn' %}selected{% endif %}>ಕನ್ನಡ</option>
+        </select>
+      </div>
+      
+      {% if session.get('user') %}
+        <span>👤 {{ session['user']['name'] }}</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% elif session.get('admin') %}
+        <span>👨‍💼 Admin</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  {% block content %}{% endblock %}
+</div>
+
+<script>
+async function changeLanguage() {
+  const lang = document.getElementById('languageSelector').value;
+  await fetch('{{ url_for("set_language") }}', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({language: lang})
+  });
+  // Reload the page to apply translations
+  location.reload();
+}
+</script>
+
+<!-- Service Worker registration for offline support -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('{{ url_for("static", filename="sw.js") }}')
+      .then((reg) => {
+        console.log('Service worker registered:', reg);
+      })
+      .catch((err) => console.error('Service worker registration failed:', err));
+  });
+}
+</script>
+</body>
+</html>

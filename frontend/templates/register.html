@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width: 400px; margin: 3rem auto;">
+  <h2 style="text-align: center;">{{ 'Create Account'|trans }}</h2>
+  {% if alert == 'login_required' %}
+    <div class="error">⚠️ Please register an account and log in before accessing this page.</div>
+  {% endif %}
+  {% if error %}
+    <div class="error">⚠️ {{ error }}</div>
+  {% endif %}
+  <form method="post" id="registrationForm">
+    <div class="form-group">
+      <label for="name">{{ 'Full Name'|trans }}</label>
+      <input type="text" id="name" name="name" required placeholder="John Doe">
+      <div id="name-error" class="error" style="display: none;"></div>
+    </div>
+    <div class="form-group">
+      <label for="email">{{ 'Email Address'|trans }}</label>
+      <input type="email" id="email" name="email" required placeholder="user@gmail.com">
+      <small>{{ 'Must be unique and end with @gmail.com'|trans }}</small>
+      <div id="email-error" class="error" style="display: none;"></div>
+    </div>
+    <div class="form-group">
+      <label for="password">{{ 'Password'|trans }}</label>
+      <input type="password" id="password" name="password" required placeholder="••••••••">
+      <small>{{ 'At least 6 characters with uppercase, number, and symbol'|trans }}</small>
+      <div id="password-error" class="error" style="display: none;"></div>
+    </div>
+    <button type="submit" style="width: 100%;">{{ 'Register'|trans }}</button>
+  </form>  
+  <p style="text-align: center; margin-top: 1.5rem; color: #666;">
+    {{ 'Already have an account?'|trans }} <a href="{{ url_for('login') }}" style="color: #667eea; text-decoration: none;">{{ 'Login here'|trans }}</a>
+  </p>
+</div>
+<script>
+  document.getElementById('registrationForm').addEventListener('submit', function(e) {
+    document.querySelectorAll('.error').forEach(el => {
+      el.style.display = 'none';
+      el.textContent = '';
+    });    
+    let isValid = true;
+    // Validate name (alphabetic characters only)
+    const name = document.getElementById('name').value.trim();
+    if (!/^[a-zA-Z\s]+$/.test(name)) {
+      document.getElementById('name-error').textContent = 'Name must contain alphabetic characters only';
+      document.getElementById('name-error').style.display = 'block';
+      isValid = false;
+    }    
+    // Validate email (must contain alphabets and end with @gmail.com)
+    const email = document.getElementById('email').value.trim();
+    if (!/^[a-zA-Z]+.*@gmail\.com$/.test(email)) {
+      document.getElementById('email-error').textContent = 'Email must contain alphabets and end with @gmail.com';
+      document.getElementById('email-error').style.display = 'block';
+      isValid = false;
+    }    
+    // Validate password (at least 6 characters with one uppercase, one symbol, and one number)
+    const password = document.getElementById('password').value;
+    if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{6,}$/.test(password)) {
+      document.getElementById('password-error').textContent = 'Password must be at least 6 characters with at least one uppercase letter, one symbol, and one number';
+      document.getElementById('password-error').style.display = 'block';
+      isValid = false;
+    }    
+    // Prevent form submission if validation fails
+    if (!isValid) {
+      e.preventDefault();
+    }
+  });
+</script>
+{% endblock %}

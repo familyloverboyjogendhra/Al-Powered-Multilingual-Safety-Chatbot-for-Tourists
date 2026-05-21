@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>User Feedbacks</h2>
+<div class="feedback-list">
+  {% for f in feedbacks %}
+  <div class="card" style="margin-bottom: 1rem; padding: 1rem;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div>
+        <h4 style="margin: 0 0 0.5rem 0;">{{ f[1] }}</h4>
+        <p style="margin: 0.5rem 0;"><strong>Email:</strong> {{ f[2] }}</p>
+        <p style="margin: 0.5rem 0;"><strong>Rating:</strong> 
+          {% for i in range(5) %}
+            {% if i < f[4] %}
+              ★
+            {% else %}
+              ☆
+            {% endif %}
+          {% endfor %}
+        </p>
+        <p style="margin: 0.5rem 0;"><strong>Feedback:</strong> {{ f[3] }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

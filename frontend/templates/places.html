@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Places</h2>
+
+<!-- Search form -->
+<form method="GET" style="margin-bottom: 20px;">
+  <input type="text" name="search" placeholder="Search places..." value="{{ search_query or '' }}" style="padding: 10px; width: 300px; border: 1px solid #ddd; border-radius: 4px;">
+  <button type="submit" style="padding: 10px 20px; background-color: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer;">Search</button>
+  {% if search_query %}
+    <a href="{{ url_for('places_view') }}" style="margin-left: 10px; padding: 10px 20px; background-color: #f0f0f0; color: #333; text-decoration: none; border-radius: 4px;">Clear</a>
+  {% endif %}
+</form>
+
+{% if selected_place %}
+  <!-- Display only the selected place -->
+  <div style="display: flex; justify-content: center;">
+    <div style="padding: 12px 25px; background-color: #667eea; color: white; border-radius: 30px; text-align: center; min-width: 160px; width: 160px; font-size: 17px; display: block; margin-bottom: 20px;">
+      <!-- Place name -->
+      <div style="margin-bottom: 8px;">{{ selected_place }}</div>
+      
+      <!-- Google Maps link -->
+      <a href="https://www.google.com/maps/search/{{ selected_place }}" target="_blank" 
+         style="color: white; text-decoration: underline; font-size: 14px; display: block; margin-bottom: 5px;">
+        View on Google Maps
+      </a>
+      
+      <!-- Hotels button -->
+      <a href="{{ url_for('hotels_view', near=selected_place) }}" style="color: white; text-decoration: underline; font-size: 14px; display: block;">
+        View Hotels
+      </a>
+    </div>
+  </div>
+  
+  <!-- Visitor Guide Section - Displayed below Google Maps view and alongside View Hotels button -->
+  <div style="max-width: 1000px; margin: 30px auto; padding: 25px; background-color: #ffffff; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <h2 style="color: #667eea; margin-bottom: 25px; text-align: center; font-size: 28px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">{{ selected_place }} Visitor Guide</h2>
+    
+    <!-- About This Place Section -->
+    <div style="margin-bottom: 25px;">
+      <div style="display: flex; align-items: center; margin-bottom: 10px;">
+        <span style="font-size: 20px; margin-right: 10px; color: #4a5568;">ℹ️</span>
+        <h3 style="color: #4a5568; margin: 0; font-size: 20px;">About This Place</h3>
+      </div>
+      <div style="background-color: #f8fafc; padding: 15px; border-radius: 8px; border-left: 4px solid #667eea;">
+        {% if selected_place_details and selected_place_details.dos %}
+          <p style="margin: 0; line-height: 1.6;">{{ selected_place_details.dos }}</p>
+        {% else %}
+          <p style="margin: 0; line-height: 1.6;">{{ selected_place_details.name or selected_place }} is a remarkable destination with rich historical, cultural, or natural significance that attracts visitors from around the world. Its unique characteristics and heritage make it a must-visit location for travelers seeking authentic experiences.</p>
+        {% endif %}
+      </div>
+    </div>
+    
+    <!-- Why Visitors Love It Section -->
+    <div style="margin-bottom: 25px;">
+      <div style="display: flex; align-items: center; margin-bottom: 10px;">
+        <span style="font-size: 20px; margin-right: 10px; color: #e53e3e;">⭐</span>
+        <h3 style="color: #4a5568; margin: 0; font-size: 20px;">Why Visitors Love It</h3>
+      </div>
+      <div style="background-color: #fff5f5; padding: 15px; border-radius: 8px; border-left: 4px solid #e53e3e;">
+        {% if selected_place_details and selected_place_details.nodos %}
+          <p style="margin: 0; line-height: 1.6;">{{ selected_place_details.nodos }}</p>
+        {% else %}
+          <p style="margin: 0; line-height: 1.6;">Visitors are drawn to {{ selected_place_details.name or selected_place }} for its exceptional qualities including architectural marvels, natural beauty, spiritual significance, cultural heritage, or recreational opportunities that create unforgettable memories.</p>
+        {% endif %}
+      </div>
+    </div>
+    
+    <!-- Nearby Attractions Section -->
+    <div style="margin-bottom: 25px;">
+      <div style="display: flex; align-items: center; margin-bottom: 10px;">
+        <span style="font-size: 20px; margin-right: 10px; color: #3182ce;">📍</span>
+        <h3 style="color: #4a5568; margin: 0; font-size: 20px;">Nearby Attractions</h3>
+      </div>
+      <div style="background-color: #ebf8ff; padding: 15px; border-radius: 8px; border-left: 4px solid #3182ce;">
+        {% if selected_place_details and selected_place_details.timing %}
+          <p style="margin: 0; line-height: 1.6;">{{ selected_place_details.timing }}</p>
+        {% else %}
+          <p style="margin: 0; line-height: 1.6;">Explore the surrounding area of {{ selected_place_details.name or selected_place }} with these popular nearby attractions: [Local Temples], [Scenic Parks], [Historic Sites], and [Shopping Areas] that enhance your visit.</p>
+        {% endif %}
+      </div>
+    </div>
+    
+
+    <!-- Essential Facilities Section -->
+    <div style="margin-bottom: 25px;">
+      <div style="display: flex; align-items: center; margin-bottom: 10px;">
+        <span style="font-size: 20px; margin-right: 10px; color: #d69e2e;">🔧</span>
+        <h3 style="color: #4a5568; margin: 0; font-size: 20px;">Essential Facilities</h3>
+      </div>
+      <div style="background-color: #fffbeb; padding: 15px; border-radius: 8px; border-left: 4px solid #d69e2e;">
+        {% if selected_place_details and selected_place_details.cost %}
+          <p style="margin: 0; line-height: 1.6;">{{ selected_place_details.cost }}</p>
+        {% else %}
+          <p style="margin: 0; line-height: 1.6;">When visiting {{ selected_place_details.name or selected_place }}, you'll find essential facilities including parking areas, restrooms, food stalls, guided tour services, and accessibility options for differently-abled visitors.</p>
+        {% endif %}
+      </div>
+    </div>
+    
+    <!-- Connected to Major Cities Section -->
+    <div style="margin-bottom: 25px;">
+      <div style="display: flex; align-items: center; margin-bottom: 10px;">
+        <span style="font-size: 20px; margin-right: 10px; color: #805ad5;">🔗</span>
+        <h3 style="color: #4a5568; margin: 0; font-size: 20px;">Connected to Major Cities</h3>
+      </div>
+      <div style="background-color: #faf5ff; padding: 15px; border-radius: 8px; border-left: 4px solid #805ad5;">
+        <p style="margin: 0; line-height: 1.6;">{{ selected_place_details.name or selected_place }} is well-connected to major cities in the project including [Nearest Major City], [Second Major City], and other urban centers through various transportation options, making it accessible for travelers from different locations.</p>
+      </div>
+    </div>
+    
+    <!-- Getting Here Section -->
+    <div style="margin-bottom: 25px;">
+      <div style="display: flex; align-items: center; margin-bottom: 10px;">
+        <span style="font-size: 20px; margin-right: 10px; color: #e53e3e;">🚗</span>
+        <h3 style="color: #4a5568; margin: 0; font-size: 20px;">Getting Here</h3>
+      </div>
+      <div style="background-color: #fed7d7; padding: 15px; border-radius: 8px; border-left: 4px solid #e53e3e;">
+        <p style="margin: 0; line-height: 1.6;">Reach {{ selected_place_details.name or selected_place }} by various means of transportation:</p>
+        <ul style="margin: 10px 0 0 20px; padding: 0;">
+          <li style="margin-bottom: 5px;">By Road: Accessible via major highways and bus services</li>
+          <li style="margin-bottom: 5px;">By Rail: Nearest railway station is approximately [distance] away</li>
+          <li style="margin-bottom: 5px;">By Air: Closest airport is [airport name] about [distance] away</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <!-- Display search results or all places -->
+  {% if search_query %}
+    <p style="color: #667eea; font-size: 16px; margin-bottom: 20px;">Search results for: <strong>{{ search_query }}</strong> ({{ places|length }} places found)</p>
+    <!-- Show places with Google Maps links only when there's a search query -->
+    {% if places %}
+      {% for i in range(0, places|length, 5) %}
+        <div style="display: flex; flex-wrap: wrap; gap: 25px; margin-bottom: 25px; justify-content: center;">
+          {% for p in places[i:i+5] %}
+            <!-- Each place with Google Maps link and hotels button -->
+            <div style="padding: 12px 25px; background-color: #667eea; color: white; border-radius: 30px; text-align: center; min-width: 160px; width: 160px; font-size: 17px; display: block; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+              <!-- Place name -->
+              <div style="margin-bottom: 8px;">{{ p[1] }}</div>
+                  
+              <!-- Google Maps link -->
+              <a href="https://www.google.com/maps/search/{{ p[1] }}" target="_blank" 
+                 style="color: white; text-decoration: underline; font-size: 14px; display: block; margin-bottom: 5px;">
+                View on Google Maps
+              </a>
+                  
+              <!-- Hotels button -->
+              <a href="{{ url_for('hotels_view', near=p[1]) }}" style="color: white; text-decoration: underline; font-size: 14px; display: block;">
+                View Hotels
+              </a>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="text-align: center; color: #666; font-size: 18px; margin-top: 30px;">No places found.</p>
+    {% endif %}
+  {% else %}
+    <!-- Show all places as clickable buttons when there's no search query -->
+    {% if places %}
+      {% for i in range(0, places|length, 5) %}
+        <div style="display: flex; flex-wrap: wrap; gap: 25px; margin-bottom: 25px; justify-content: center;">
+          {% for p in places[i:i+5] %}
+            <!-- Each place as a clickable button -->
+            <a href="?place={{ p[1] }}" style="text-decoration: none;">
+              <div style="padding: 12px 25px; background-color: #667eea; color: white; border-radius: 30px; text-align: center; min-width: 160px; width: 160px; font-size: 17px; display: block; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+                <!-- Place name only -->
+                <div>{{ p[1] }}</div>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="text-align: center; color: #666; font-size: 18px; margin-top: 30px;">No places found.</p>
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% endblock %}

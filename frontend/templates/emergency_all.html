@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Emergency Contact Locations</h2>
+
+<div style="margin-bottom: 20px;">
+  <a href="{{ url_for('emergency_view') }}" style="padding: 10px 20px; background-color: #667eea; color: white; text-decoration: none; border-radius: 4px;">Back to Emergency Search</a>
+</div>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+  <!-- Countries Section -->
+  <div style="flex: 1 1 300px; padding: 20px; background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px;">
+    <h3>Countries ({{ countries|length }})</h3>
+    <div style="max-height: 400px; overflow-y: auto;">
+      <ul style="columns: 2; column-gap: 20px;">
+        {% for country in countries %}
+        <li style="margin-bottom: 5px;">{{ country }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Cities Section -->
+  <div style="flex: 1 1 300px; padding: 20px; background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px;">
+    <h3>Cities ({{ city_aliases|length }})</h3>
+    <div style="max-height: 400px; overflow-y: auto;">
+      <ul style="columns: 3; column-gap: 20px;">
+        {% for city in city_aliases %}
+        <li style="margin-bottom: 5px;">{{ city }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Historical Countries Section -->
+  <div style="flex: 1 1 300px; padding: 20px; background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px;">
+    <h3>Historical Countries ({{ historical_countries|length }})</h3>
+    <div style="max-height: 400px; overflow-y: auto;">
+      <ul style="columns: 1; column-gap: 20px;">
+        {% for country in historical_countries %}
+        <li style="margin-bottom: 5px;">{{ country }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  
+</div>
+
+{% endblock %}
